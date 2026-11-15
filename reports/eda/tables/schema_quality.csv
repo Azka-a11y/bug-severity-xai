@@ -1,0 +1,6 @@
+column,dtype,nulls,blanks,missing_or_blank_pct,distinct_nonblank
+Project,string,0,0,0.0,7
+Bug ID,string,0,0,0.0,88416
+Severity Label,string,0,0,0.0,6
+Resolution Status,string,0,0,0.0,1
+Short Description,string,0,0,0.0,88039

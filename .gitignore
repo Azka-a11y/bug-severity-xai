@@ -13,18 +13,11 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Data and large files
-*.csv
 *.tsv
 *.parquet
 *.jsonl
 *.h5
 *.hdf5
-data/*
-!data/.gitkeep
-!data/dataset_summary.md
-
-# Reproducible EDA artifacts (generated locally from the source CSV)
-reports/eda/
 
 # Hugging Face cache
 .cache/

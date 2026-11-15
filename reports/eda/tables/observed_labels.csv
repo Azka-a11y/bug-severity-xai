@@ -1,0 +1,7 @@
+normalized_label,records,valid,all_rows_pct
+normal,72170,True,81.38066349428294
+critical,5936,True,6.693579305834329
+major,4573,True,5.1566270494576125
+minor,3125,True,3.5238267066597504
+trivial,2080,True,2.34545905595273
+blocker,798,True,0.8998443878126339

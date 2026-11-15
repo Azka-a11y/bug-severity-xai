@@ -1,0 +1,9 @@
+issue,rows,all_rows_pct
+Blank text,0,0.0
+Missing label,0,0.0
+Unknown label,0,0.0
+Exact duplicate rows (excess),0,0.0
+Normalized duplicate text (affected),1099,1.239259376198101
+Conflicting text labels (affected),139,0.15673981191222572
+Nonblank text under 3 words,1684,1.8989197356848064
+Text contains non-ASCII,257,0.2897995083556979
