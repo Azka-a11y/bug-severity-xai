@@ -1,0 +1,4 @@
+split,records,share_pct,distinct_text_groups,normalized_duplicate_rows,conflicting_label_rows
+train,62060,69.98037933289731,61558,820,101
+val,13309,15.007555084459078,13224,144,28
+test,13313,15.012065582643602,13238,135,10

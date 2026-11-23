@@ -1,0 +1,7 @@
+severity,train,val,test,total
+blocker,555,121,122,798
+critical,4151,892,893,5936
+major,3197,688,688,4573
+normal,50519,10827,10824,72170
+minor,2185,468,472,3125
+trivial,1453,313,314,2080

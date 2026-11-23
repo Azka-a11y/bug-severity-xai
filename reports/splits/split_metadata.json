@@ -1,0 +1,182 @@
+{
+  "input_path": "C:\\work\\Project\\bug-severity-xai\\data\\eclipse_bug_reports.csv",
+  "input_sha256": "5555246b70951ba1573abb7231cb7c6d5ea128962471b1c73b2cd02ef1333e0e",
+  "generated_at_utc": "2026-11-23T03:09:02.554997+00:00",
+  "python": "3.13.14",
+  "pandas": "3.1.0",
+  "matplotlib": "3.11.2",
+  "seed": 42,
+  "ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "audit_lock": {
+    "verified": true,
+    "skipped": false,
+    "eda_metadata_path": "C:\\work\\Project\\bug-severity-xai\\reports\\eda\\metadata.json",
+    "expected_sha256": "5555246b70951ba1573abb7231cb7c6d5ea128962471b1c73b2cd02ef1333e0e",
+    "actual_sha256": "5555246b70951ba1573abb7231cb7c6d5ea128962471b1c73b2cd02ef1333e0e",
+    "records": 88682,
+    "valid_label_rows": 88682,
+    "missing_label_rows": 0,
+    "unknown_label_rows": 0,
+    "blank_text_rows": 0,
+    "duplicate_bug_key_groups": 0
+  },
+  "columns": {
+    "text": "Short Description",
+    "label": "Severity Label",
+    "project": "Project",
+    "bug_id": "Bug ID",
+    "resolution": "Resolution Status"
+  },
+  "partitions": [
+    {
+      "split": "train",
+      "records": 62060,
+      "share_pct": 69.98037933289731,
+      "distinct_text_groups": 61558,
+      "normalized_duplicate_rows": 820,
+      "conflicting_label_rows": 101
+    },
+    {
+      "split": "val",
+      "records": 13309,
+      "share_pct": 15.007555084459078,
+      "distinct_text_groups": 13224,
+      "normalized_duplicate_rows": 144,
+      "conflicting_label_rows": 28
+    },
+    {
+      "split": "test",
+      "records": 13313,
+      "share_pct": 15.012065582643602,
+      "distinct_text_groups": 13238,
+      "normalized_duplicate_rows": 135,
+      "conflicting_label_rows": 10
+    }
+  ],
+  "leakage_audit": {
+    "zero_text_leakage": true,
+    "pairs": [
+      {
+        "split_a": "train",
+        "split_b": "val",
+        "shared_normalized_texts": 0,
+        "shared_exact_texts": 0,
+        "rows_in_a": 0,
+        "rows_in_b": 0
+      },
+      {
+        "split_a": "train",
+        "split_b": "test",
+        "shared_normalized_texts": 0,
+        "shared_exact_texts": 0,
+        "rows_in_a": 0,
+        "rows_in_b": 0
+      },
+      {
+        "split_a": "val",
+        "split_b": "test",
+        "shared_normalized_texts": 0,
+        "shared_exact_texts": 0,
+        "rows_in_a": 0,
+        "rows_in_b": 0
+      }
+    ]
+  },
+  "train_class_weights": [
+    {
+      "severity": "blocker",
+      "train_records": 555,
+      "train_pct": 0.8942958427328392,
+      "balanced_weight": 18.636636636636638,
+      "unweighted_weight": 1.0
+    },
+    {
+      "severity": "critical",
+      "train_records": 4151,
+      "train_pct": 6.688688366097325,
+      "balanced_weight": 2.491769051634144,
+      "unweighted_weight": 1.0
+    },
+    {
+      "severity": "major",
+      "train_records": 3197,
+      "train_pct": 5.1514663229133095,
+      "balanced_weight": 3.2353247836513397,
+      "unweighted_weight": 1.0
+    },
+    {
+      "severity": "normal",
+      "train_records": 50519,
+      "train_pct": 81.40348050273928,
+      "balanced_weight": 0.20474145041139638,
+      "unweighted_weight": 1.0
+    },
+    {
+      "severity": "minor",
+      "train_records": 2185,
+      "train_pct": 3.5207863358040608,
+      "balanced_weight": 4.733790999237224,
+      "unweighted_weight": 1.0
+    },
+    {
+      "severity": "trivial",
+      "train_records": 1453,
+      "train_pct": 2.341282629713181,
+      "balanced_weight": 7.118605184675384,
+      "unweighted_weight": 1.0
+    }
+  ],
+  "majority_baseline": [
+    {
+      "split": "train",
+      "records": 62060,
+      "majority_class": "normal",
+      "majority_count": 50519,
+      "accuracy": 0.8140348050273929,
+      "macro_f1_six_classes": 0.14958088690312285
+    },
+    {
+      "split": "val",
+      "records": 13309,
+      "majority_class": "normal",
+      "majority_count": 10827,
+      "accuracy": 0.813509655120595,
+      "macro_f1_six_classes": 0.14952767649983428
+    },
+    {
+      "split": "test",
+      "records": 13313,
+      "majority_class": "normal",
+      "majority_count": 10824,
+      "accuracy": 0.8130398858258845,
+      "macro_f1_six_classes": 0.1494800513734101
+    }
+  ],
+  "artifacts": {
+    "splits_dir": "C:\\work\\Project\\bug-severity-xai\\data\\splits",
+    "split_files": [
+      "split_assignments.csv",
+      "train.csv",
+      "val.csv",
+      "test.csv"
+    ],
+    "report_files": [
+      "split_report.md",
+      "split_metadata.json",
+      "tables/partition_summary.csv",
+      "tables/partition_class_counts.csv",
+      "tables/partition_class_pct.csv",
+      "tables/train_class_weights.csv",
+      "tables/leakage_audit.csv",
+      "tables/majority_baseline_by_split.csv",
+      "tables/partition_project_counts.csv",
+      "tables/conflicting_label_rows.csv",
+      "figures/partition_severity_distribution.png",
+      "figures/train_class_weights.png"
+    ]
+  }
+}

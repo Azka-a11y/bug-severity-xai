@@ -48,10 +48,12 @@ Detailed empirical schema and distribution metrics derived from the raw data are
 - [x] Automated dataset download and inspection pipeline (`src/prepare_data.py`)
 - [x] Initial dataset inspection and empirical summary (`data/dataset_summary.md`)
 - [x] Detailed offline EDA, quality/leakage checks, tables, and Matplotlib plots (`src/explore_data.py`)
-- [ ] Text cleaning, tokenization, and stratified train/validation/test split
-- [ ] DistilBERT model fine-tuning for 6-class classification
-- [ ] Baseline model evaluation (macro/weighted F1, precision, recall)
-- [ ] SHAP attribution and explainability analysis
+- [x] Audit lock and grouped leakage-free 70/15/15 train/val/test split (`src/split_data.py`)
+- [ ] Logistic Regression baseline (TF-IDF unigrams/bigrams, weighted vs. unweighted ablation)
+- [ ] Text CNN baseline
+- [ ] DistilBERT fine-tuning for 6-class classification (`distilbert-base-uncased`)
+- [ ] Held-out evaluation (macro-F1, per-class recall, 6x6 confusion matrix, bootstrap CIs)
+- [ ] SHAP attribution and token-masking faithfulness study
 
 ---
 
@@ -61,11 +63,16 @@ Detailed empirical schema and distribution metrics derived from the raw data are
 bug-severity-xai/
 ├── data/
 │   ├── .gitkeep
-│   └── dataset_summary.md       # Empirical dataset statistics and schema
+│   ├── dataset_summary.md       # Empirical dataset statistics and schema
+│   ├── eclipse_bug_reports.csv  # Raw local CSV export
+│   └── splits/                  # Locked 70/15/15 grouped train/val/test CSVs
 ├── src/
 │   ├── prepare_data.py          # Data download, inspection, and summary generator
-│   └── explore_data.py          # Detailed offline EDA and Matplotlib plots
-├── reports/eda/                 # Generated EDA report, tables, figures (git-ignored)
+│   ├── explore_data.py          # Detailed offline EDA and Matplotlib plots
+│   └── split_data.py            # Audit-locked grouped leakage-free 70/15/15 split
+├── reports/
+│   ├── eda/                     # Generated EDA report, tables, and figures
+│   └── splits/                  # Split audit report, tables, metadata, and figures
 ├── .gitignore
 ├── README.md
 └── requirements.txt
@@ -152,11 +159,25 @@ term associations are **not** SHAP attributions. Full-dataset EDA weights and
 vocabulary statistics must be recomputed on training data before modeling.
 No train/test partition or preprocessing changes are made by this command.
 
+### 6. Run Audit Lock & Grouped Train/Val/Test Split
+
+After verifying the EDA audit, generate the leakage-free 70/15/15 grouped partitions:
+
+```powershell
+python src/split_data.py
+```
+
+This command verifies `data/eclipse_bug_reports.csv` against the SHA-256 hash and dataset invariants locked in `reports/eda/metadata.json`, keeps all exact and normalized duplicate description groups (`NFKC`, casefold, whitespace-collapsed) inside a single partition, flags conflicting-label text groups without auto-relabeling, stratifies across the six severity classes and seven projects with seed `42`, and computes balanced class weights strictly on the training split.
+
+Outputs:
+- `data/splits/train.csv`, `data/splits/val.csv`, `data/splits/test.csv`, and `data/splits/split_assignments.csv`
+- `reports/splits/split_report.md`, `reports/splits/split_metadata.json`, audit CSV tables in `reports/splits/tables/`, and stratification/weight figures in `reports/splits/figures/`
+
 ---
 
 ## Planned Next Steps
 
-1. **Preprocessing Pipeline:** Address empty descriptions and evaluate duplicate bug reports before train/test partitioning.
-2. **Class Imbalance Handling:** Explore class weights and focal loss to handle the predominance of normal severity reports.
-3. **Model Fine-Tuning:** Fine-tune `distilbert-base-uncased` with sequence classification head for 6 classes.
-4. **Explainability Experiments:** Integrate SHAP text explainer to compute token-level attribution scores on validation predictions.
+1. **Logistic Regression Baseline (W2):** Fit TF-IDF unigram/bigram Logistic Regression strictly on `data/splits/train.csv` with weighted vs. unweighted ablation.
+2. **Text CNN Baseline (W3):** Train a compact 1D convolutional baseline on the identical grouped partitions.
+3. **DistilBERT Fine-Tuning (W4–W5):** Fine-tune `distilbert-base-uncased` for six-class classification with train-only class weights and weighted vs. unweighted comparison.
+4. **Held-Out Evaluation & SHAP Faithfulness (W6–W7):** Compare all models on `data/splits/test.csv` using macro-F1, per-class recall, and paired bootstrap intervals, followed by top-$k$ vs. random token-masking SHAP faithfulness checks.
