@@ -49,7 +49,7 @@ Detailed empirical schema and distribution metrics derived from the raw data are
 - [x] Initial dataset inspection and empirical summary (`data/dataset_summary.md`)
 - [x] Detailed offline EDA, quality/leakage checks, tables, and Matplotlib plots (`src/explore_data.py`)
 - [x] Audit lock and grouped leakage-free 70/15/15 train/val/test split (`src/split_data.py`)
-- [ ] Logistic Regression baseline (TF-IDF unigrams/bigrams, weighted vs. unweighted ablation)
+- [x] Logistic Regression baseline (TF-IDF unigrams/bigrams, weighted vs. unweighted ablation, `src/train_logreg.py`)
 - [ ] Text CNN baseline
 - [ ] DistilBERT fine-tuning for 6-class classification (`distilbert-base-uncased`)
 - [ ] Held-out evaluation (macro-F1, per-class recall, 6x6 confusion matrix, bootstrap CIs)
@@ -69,10 +69,13 @@ bug-severity-xai/
 ├── src/
 │   ├── prepare_data.py          # Data download, inspection, and summary generator
 │   ├── explore_data.py          # Detailed offline EDA and Matplotlib plots
-│   └── split_data.py            # Audit-locked grouped leakage-free 70/15/15 split
+│   ├── split_data.py            # Audit-locked grouped leakage-free 70/15/15 split
+│   └── train_logreg.py          # TF-IDF + Logistic Regression baseline (unweighted vs. balanced)
 ├── reports/
 │   ├── eda/                     # Generated EDA report, tables, and figures
-│   └── splits/                  # Split audit report, tables, metadata, and figures
+│   ├── splits/                  # Split audit report, tables, metadata, and figures
+│   └── baselines/
+│       └── logreg/              # W2 LogReg report, tables, figures, metadata, and predictions
 ├── .gitignore
 ├── README.md
 └── requirements.txt
@@ -173,11 +176,27 @@ Outputs:
 - `data/splits/train.csv`, `data/splits/val.csv`, `data/splits/test.csv`, and `data/splits/split_assignments.csv`
 - `reports/splits/split_report.md`, `reports/splits/split_metadata.json`, audit CSV tables in `reports/splits/tables/`, and stratification/weight figures in `reports/splits/figures/`
 
+### 7. Run TF-IDF + Logistic Regression Baseline (W2)
+
+After generating the locked splits, train and evaluate the unweighted vs. balanced-weighted TF-IDF (unigram/bigram) Logistic Regression baseline:
+
+```powershell
+python src/train_logreg.py
+```
+
+This command verifies `data/splits/{train,val,test}.csv` against `reports/splits/split_metadata.json` (zero cross-split text leakage and exact train-only balanced weight match), fits TF-IDF strictly on `train.csv`, tunes `C` and `min_df` strictly on `val.csv` by Macro-F1 independently for both ablation arms, and evaluates the selected models on `val.csv` and held-out `test.csv`.
+
+Outputs:
+- `reports/baselines/logreg/logreg_report.md` and `reports/baselines/logreg/logreg_metadata.json`
+- Evaluation, per-class, confusion-matrix, project-level, and top-feature tables in `reports/baselines/logreg/tables/`
+- Matplotlib evaluation figures in `reports/baselines/logreg/figures/`
+- Saved `val` and `test` prediction/probability CSVs in `reports/baselines/logreg/predictions/` (for W6–W7 paired bootstrap CIs)
+- Serialized `.joblib` pipelines in `models/logreg/` (git-ignored)
+
 ---
 
 ## Planned Next Steps
 
-1. **Logistic Regression Baseline (W2):** Fit TF-IDF unigram/bigram Logistic Regression strictly on `data/splits/train.csv` with weighted vs. unweighted ablation.
-2. **Text CNN Baseline (W3):** Train a compact 1D convolutional baseline on the identical grouped partitions.
-3. **DistilBERT Fine-Tuning (W4–W5):** Fine-tune `distilbert-base-uncased` for six-class classification with train-only class weights and weighted vs. unweighted comparison.
-4. **Held-Out Evaluation & SHAP Faithfulness (W6–W7):** Compare all models on `data/splits/test.csv` using macro-F1, per-class recall, and paired bootstrap intervals, followed by top-$k$ vs. random token-masking SHAP faithfulness checks.
+1. **Text CNN Baseline (W3):** Train a compact 1D convolutional baseline on the identical grouped partitions.
+2. **DistilBERT Fine-Tuning (W4–W5):** Fine-tune `distilbert-base-uncased` for six-class classification with train-only class weights and weighted vs. unweighted comparison.
+3. **Held-Out Evaluation & SHAP Faithfulness (W6–W7):** Compare all models on `data/splits/test.csv` using macro-F1, per-class recall, and paired bootstrap intervals, followed by top-$k$ vs. random token-masking SHAP faithfulness checks.

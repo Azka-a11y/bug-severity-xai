@@ -1,0 +1,7 @@
+true_severity,pred_blocker,pred_critical,pred_major,pred_normal,pred_minor,pred_trivial
+blocker,46,7,15,48,3,2
+critical,10,631,68,169,9,5
+major,4,46,163,440,26,9
+normal,65,372,773,8683,526,408
+minor,2,7,38,307,71,43
+trivial,1,2,7,177,51,75

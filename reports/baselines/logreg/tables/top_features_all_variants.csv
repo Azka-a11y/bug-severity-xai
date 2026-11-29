@@ -1,0 +1,181 @@
+variant,severity,rank,term,coefficient
+unweighted,blocker,1,crash,6.3800953662644435
+unweighted,blocker,2,qt,6.049993288867423
+unweighted,blocker,3,update bugzilla,6.03232574283481
+unweighted,blocker,4,crashes,6.026646786065609
+unweighted,blocker,5,notes for,5.787233724565401
+unweighted,blocker,6,release,5.389161909319462
+unweighted,blocker,7,windows mobile,5.334303468420136
+unweighted,blocker,8,advisory for,5.257101042933382
+unweighted,blocker,9,for and,5.235024264015487
+unweighted,blocker,10,aurora,5.212593492644944
+unweighted,blocker,11,spawner,5.133065672722403
+unweighted,blocker,12,pydev,5.065170790498209
+unweighted,blocker,13,release bugzilla,5.035831656271388
+unweighted,blocker,14,installation,5.027495325925835
+unweighted,blocker,15,candidate,4.733936598870889
+unweighted,critical,1,crash,14.409750082692106
+unweighted,critical,2,assertion failure,11.685440030073977
+unweighted,critical,3,with,5.662620570627672
+unweighted,critical,4,hang with,5.589156745959497
+unweighted,critical,5,oom,5.416702573619861
+unweighted,critical,6,abort,5.334964071115995
+unweighted,critical,7,hang,5.158457932161016
+unweighted,critical,8,unlock,5.141033962141243
+unweighted,critical,9,ti assertion,5.1059127825090584
+unweighted,critical,10,ti crash,5.032884880640899
+unweighted,critical,11,tests js,4.909423313340704
+unweighted,critical,12,at methodjit,4.89727330826167
+unweighted,critical,13,crashes,4.884524163339113
+unweighted,critical,14,xpcjsstackframe,4.839184436408781
+unweighted,critical,15,cannot replace,4.827995115054505
+unweighted,major,1,ionmonkey assertion,7.066833730709872
+unweighted,major,2,ionmonkey crash,6.80675196215362
+unweighted,major,3,at ion,6.7464887855391344
+unweighted,major,4,tvt3,6.557624075288184
+unweighted,major,5,move method,5.443816226668411
+unweighted,major,6,must,5.417319106573058
+unweighted,major,7,tvt33,5.365549331618203
+unweighted,major,8,fix for,5.136298155114394
+unweighted,major,9,30th,4.988668714402233
+unweighted,major,10,mirrored,4.934575477236073
+unweighted,major,11,pdf files,4.909156488317627
+unweighted,major,12,196,4.907347604618391
+unweighted,major,13,css bug,4.886759147094751
+unweighted,major,14,jitters,4.8326129170149805
+unweighted,major,15,error for,4.806402636800988
+unweighted,normal,1,ti jm,11.437458733332608
+unweighted,normal,2,ionmonkey,10.025298693658556
+unweighted,normal,3,gcli,8.280434721885246
+unweighted,normal,4,intermittent,5.646084591590394
+unweighted,normal,5,profiling,5.58607360400442
+unweighted,normal,6,x86,5.0924425036419185
+unweighted,normal,7,dump,5.049018648338051
+unweighted,normal,8,eliminate,5.010705826576114
+unweighted,normal,9,javadoc warning,4.98032226130831
+unweighted,normal,10,bugzilla 0rc1,4.977257422328337
+unweighted,normal,11,crash reports,4.872745786523479
+unweighted,normal,12,rm,4.740017114364262
+unweighted,normal,13,reporting,4.718721165136935
+unweighted,normal,14,mingw,4.709099808305487
+unweighted,normal,15,intermittent failure,4.696985750706267
+unweighted,minor,1,uselessly,5.483649384603502
+unweighted,minor,2,should,5.275033420309682
+unweighted,minor,3,html test,5.201936428372872
+unweighted,minor,4,warning,5.155316674235455
+unweighted,minor,5,bytes,5.084581872413683
+unweighted,minor,6,visiting,5.064152012871759
+unweighted,minor,7,difference,4.984639576164848
+unweighted,minor,8,in black,4.98429639046809
+unweighted,minor,9,bookmarks sidebar,4.963111695112522
+unweighted,minor,10,separators,4.871855757960563
+unweighted,minor,11,file system,4.777149975428717
+unweighted,minor,12,reports,4.701206754406949
+unweighted,minor,13,createdialogarea,4.6948426958880916
+unweighted,minor,14,editbugs,4.688991150249888
+unweighted,minor,15,javamodelutil,4.662285405713244
+unweighted,trivial,1,javadoc,6.7601143579339995
+unweighted,trivial,2,typo in,6.4719210241804115
+unweighted,trivial,3,minor,6.279408147096119
+unweighted,trivial,4,init leaks,6.186084670663764
+unweighted,trivial,5,simplify,5.767544473319947
+unweighted,trivial,6,spelling,5.750067556991857
+unweighted,trivial,7,coverity,5.725390332174587
+unweighted,trivial,8,javascript tests,5.419360555685905
+unweighted,trivial,9,misaligned,5.382723099597576
+unweighted,trivial,10,used in,5.279170984694164
+unweighted,trivial,11,useless,5.265696254221331
+unweighted,trivial,12,the tree,5.204851014201947
+unweighted,trivial,13,jm build,5.173769893851624
+unweighted,trivial,14,unused,5.086830278814719
+unweighted,trivial,15,unreachable,5.055044738673615
+balanced,blocker,1,crashes,7.453743905263932
+balanced,blocker,2,crash on,6.746982912693489
+balanced,blocker,3,spawner,6.548346167459341
+balanced,blocker,4,pydev,6.420360175804838
+balanced,blocker,5,crash in,6.370829141582125
+balanced,blocker,6,release,6.281353765223396
+balanced,blocker,7,installation,6.186210623368292
+balanced,blocker,8,bugzilla,6.039705086745321
+balanced,blocker,9,qt,6.027392850345634
+balanced,blocker,10,update bugzilla,5.961710125749535
+balanced,blocker,11,windows mobile,5.9040321144721934
+balanced,blocker,12,starting,5.846952344845432
+balanced,blocker,13,frameworker,5.692494554991698
+balanced,blocker,14,de,5.66851482792413
+balanced,blocker,15,ns_getinnermosturi,5.619920421212854
+balanced,critical,1,crash,15.877668803830188
+balanced,critical,2,assertion failure,11.039942873461005
+balanced,critical,3,abort,6.522880383523183
+balanced,critical,4,hang,6.3152280803444425
+balanced,critical,5,assertion,5.507810400839325
+balanced,critical,6,with,5.402885741558876
+balanced,critical,7,2147500037,4.890910565841442
+balanced,critical,8,oom,4.868447076566793
+balanced,critical,9,save does,4.821542181930313
+balanced,critical,10,testcase,4.809475098375333
+balanced,critical,11,api to,4.760464381612042
+balanced,critical,12,exploitable,4.73774748812746
+balanced,critical,13,confusing name,4.594502592060281
+balanced,critical,14,locks,4.539612782672849
+balanced,critical,15,failure,4.478719599252914
+balanced,major,1,ionmonkey crash,7.153495395022216
+balanced,major,2,ionmonkey assertion,6.305732388134874
+balanced,major,3,tvt3,6.257272239576535
+balanced,major,4,at ion,5.828923207552837
+balanced,major,5,move method,5.55516434444225
+balanced,major,6,tvt33,5.317887746650099
+balanced,major,7,fix for,4.982906490302669
+balanced,major,8,statusdialog,4.886038403548493
+balanced,major,9,must,4.848431425660947
+balanced,major,10,incompatibility,4.818548721146413
+balanced,major,11,eclipse fails,4.8144997665326414
+balanced,major,12,pdf files,4.805386545642892
+balanced,major,13,jitters,4.705627165148113
+balanced,major,14,removes,4.635877997284768
+balanced,major,15,broken,4.577210243689175
+balanced,normal,1,ionmonkey,6.151337247006545
+balanced,normal,2,ti jm,6.022657844927461
+balanced,normal,3,gcli,5.876764110975357
+balanced,normal,4,intermittent,4.582555254563249
+balanced,normal,5,investigate,3.6004905507555844
+balanced,normal,6,allow,3.368938272851898
+balanced,normal,7,reporting,3.361946297700767
+balanced,normal,8,x86,3.3006341658112652
+balanced,normal,9,mingw,3.290805938304182
+balanced,normal,10,profiling,3.2206005405958322
+balanced,normal,11,javadoc warning,3.220446973274372
+balanced,normal,12,debugger,3.216759608737199
+balanced,normal,13,work with,3.188927271202053
+balanced,normal,14,optimize,3.181841812956993
+balanced,normal,15,dump,3.1743139471350843
+balanced,minor,1,visiting,5.359633038503235
+balanced,minor,2,up javadoc,5.332583828105882
+balanced,minor,3,difference,5.262533812688295
+balanced,minor,4,in black,5.246601146573817
+balanced,minor,5,xp theme,5.235095464316343
+balanced,minor,6,uselessly,5.068187670075119
+balanced,minor,7,separators,5.04592057933501
+balanced,minor,8,html test,5.011436699957059
+balanced,minor,9,warning,4.988944382017907
+balanced,minor,10,file system,4.923328107184551
+balanced,minor,11,setfont,4.907217995834519
+balanced,minor,12,bytes,4.828754153974212
+balanced,minor,13,noextend api,4.800304238462607
+balanced,minor,14,should,4.790878195484223
+balanced,minor,15,bookmarks sidebar,4.688774721069812
+balanced,trivial,1,typo in,7.3630139541864255
+balanced,trivial,2,init leaks,7.279689049060317
+balanced,trivial,3,javadoc,7.03533720508774
+balanced,trivial,4,javascript tests,6.285785167433969
+balanced,trivial,5,minor,6.179410923120333
+balanced,trivial,6,useless,6.024348456763793
+balanced,trivial,7,replace,5.926746443476133
+balanced,trivial,8,used in,5.920959398303385
+balanced,trivial,9,unused,5.772146225972667
+balanced,trivial,10,unreachable,5.6659616886350115
+balanced,trivial,11,spelling,5.611371389921117
+balanced,trivial,12,misaligned,5.605924378061202
+balanced,trivial,13,the tree,5.565086276793275
+balanced,trivial,14,coverity,5.5494521283703
+balanced,trivial,15,policytest,5.544198694828387

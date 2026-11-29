@@ -1,0 +1,213 @@
+{
+  "milestone": "W2",
+  "model_family": "TF-IDF (unigram/bigram) + Multinomial Logistic Regression",
+  "generated_at_utc": "2026-11-29T18:05:42.624109+00:00",
+  "python": "3.13.14",
+  "pandas": "3.1.0",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "scikit_learn": "1.9.1",
+  "matplotlib": "3.11.2",
+  "seed": 42,
+  "split_lock": {
+    "verified": true,
+    "skipped": false,
+    "split_metadata_path": "C:\\work\\Project\\bug-severity-xai\\reports\\splits\\split_metadata.json",
+    "split_file_sha256": {
+      "train": "5e3db79a804eaeb2954941cb8247b1454827b750306e3394353a4ac9713938a8",
+      "val": "db0a27625ac741450dd00dd9cbde302183cde979e66c766d72cb62a93080b605",
+      "test": "833c84dae0d1daaa70ce9207090060072322a23c99aebf7b9dcbc0fe8d489a6b"
+    },
+    "zero_text_leakage": true,
+    "counts": {
+      "train": 62060,
+      "val": 13309,
+      "test": 13313
+    },
+    "source_dataset_sha256": "5555246b70951ba1573abb7231cb7c6d5ea128962471b1c73b2cd02ef1333e0e",
+    "split_seed": 42
+  },
+  "train_balanced_weights": {
+    "blocker": 18.636636636636638,
+    "critical": 2.491769051634144,
+    "major": 3.2353247836513397,
+    "normal": 0.20474145041139638,
+    "minor": 4.733790999237224,
+    "trivial": 7.118605184675384
+  },
+  "search_grid": {
+    "C": [
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      20.0
+    ],
+    "min_df": [
+      2,
+      5
+    ],
+    "max_features": null,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "sublinear_tf": true,
+    "max_iter": 1000
+  },
+  "primary_variant_by_val_macro_f1": "balanced",
+  "selected_configs": {
+    "unweighted": {
+      "variant": "unweighted",
+      "min_df": 2,
+      "max_features": null,
+      "vocab_size": 67571,
+      "C": 20.0,
+      "n_iter": 213,
+      "fit_seconds": 9.726336700026877,
+      "val_macro_f1": 0.3785673169676392,
+      "val_weighted_f1": 0.794094864148817,
+      "val_accuracy": 0.8271094747914944,
+      "val_blocker_recall": 0.2809917355371901,
+      "val_critical_recall": 0.5639013452914798,
+      "val_blocker_critical_macro_recall": 0.42244654041433494,
+      "val_log_loss": 0.7014198824115258
+    },
+    "balanced": {
+      "variant": "balanced",
+      "min_df": 2,
+      "max_features": null,
+      "vocab_size": 67571,
+      "C": 10.0,
+      "n_iter": 284,
+      "fit_seconds": 13.566097199975047,
+      "val_macro_f1": 0.3899720360377536,
+      "val_weighted_f1": 0.748754181332153,
+      "val_accuracy": 0.7265008640769404,
+      "val_blocker_recall": 0.38016528925619836,
+      "val_critical_recall": 0.7073991031390134,
+      "val_blocker_critical_macro_recall": 0.5437821961976059,
+      "val_log_loss": 0.8191392088444935
+    }
+  },
+  "overall_metrics": [
+    {
+      "variant": "majority_normal",
+      "split": "val",
+      "macro_f1": 0.14952767649983426,
+      "weighted_f1": 0.7298532512421845,
+      "accuracy": 0.813509655120595,
+      "macro_precision": 0.13558494252009917,
+      "macro_recall": 0.16666666666666666,
+      "blocker_recall": 0.0,
+      "critical_recall": 0.0,
+      "blocker_critical_macro_recall": 0.0,
+      "log_loss": 0.7508376012906293
+    },
+    {
+      "variant": "majority_normal",
+      "split": "test",
+      "macro_f1": 0.1494800513734101,
+      "weighted_f1": 0.7291994634113083,
+      "accuracy": 0.8130398858258845,
+      "macro_precision": 0.13550664763764741,
+      "macro_recall": 0.16666666666666666,
+      "blocker_recall": 0.0,
+      "critical_recall": 0.0,
+      "blocker_critical_macro_recall": 0.0,
+      "log_loss": 0.7524106087974078
+    },
+    {
+      "variant": "unweighted",
+      "split": "val",
+      "macro_f1": 0.3785673169676392,
+      "weighted_f1": 0.794094864148817,
+      "accuracy": 0.8271094747914944,
+      "macro_precision": 0.4952404671544119,
+      "macro_recall": 0.3364287424758498,
+      "blocker_recall": 0.2809917355371901,
+      "critical_recall": 0.5639013452914798,
+      "blocker_critical_macro_recall": 0.42244654041433494,
+      "log_loss": 0.7014198824115258
+    },
+    {
+      "variant": "unweighted",
+      "split": "test",
+      "macro_f1": 0.38100605562090456,
+      "weighted_f1": 0.7907080223001616,
+      "accuracy": 0.8231803500338015,
+      "macro_precision": 0.5008471521804064,
+      "macro_recall": 0.3389588527915655,
+      "blocker_recall": 0.29508196721311475,
+      "critical_recall": 0.5565509518477044,
+      "blocker_critical_macro_recall": 0.4258164595304096,
+      "log_loss": 0.7142335715483972
+    },
+    {
+      "variant": "balanced",
+      "split": "val",
+      "macro_f1": 0.3899720360377536,
+      "weighted_f1": 0.748754181332153,
+      "accuracy": 0.7265008640769404,
+      "macro_precision": 0.37179825681044587,
+      "macro_recall": 0.4196309253842434,
+      "blocker_recall": 0.38016528925619836,
+      "critical_recall": 0.7073991031390134,
+      "blocker_critical_macro_recall": 0.5437821961976059,
+      "log_loss": 0.8191392088444935
+    },
+    {
+      "variant": "balanced",
+      "split": "test",
+      "macro_f1": 0.39042044842240187,
+      "weighted_f1": 0.7483386643782464,
+      "accuracy": 0.727559528280628,
+      "macro_precision": 0.3694982359878399,
+      "macro_recall": 0.42211498984110957,
+      "blocker_recall": 0.36885245901639346,
+      "critical_recall": 0.6954087346024636,
+      "blocker_critical_macro_recall": 0.5321305968094285,
+      "log_loss": 0.8205375547701307
+    }
+  ],
+  "artifacts": {
+    "report_file": "logreg_report.md",
+    "metadata_file": "logreg_metadata.json",
+    "tables": [
+      "confusion_matrix_balanced_test_counts.csv",
+      "confusion_matrix_balanced_test_pct.csv",
+      "confusion_matrix_balanced_val_counts.csv",
+      "confusion_matrix_balanced_val_pct.csv",
+      "confusion_matrix_unweighted_test_counts.csv",
+      "confusion_matrix_unweighted_test_pct.csv",
+      "confusion_matrix_unweighted_val_counts.csv",
+      "confusion_matrix_unweighted_val_pct.csv",
+      "overall_metrics.csv",
+      "per_class_metrics.csv",
+      "project_metrics.csv",
+      "top_features_all_variants.csv",
+      "top_features_by_class.csv",
+      "val_hyperparameter_search.csv"
+    ],
+    "figures": [
+      "figures/model_comparison.png",
+      "figures/per_class_f1_recall_test.png",
+      "figures/confusion_matrices_val.png",
+      "figures/confusion_matrices_test.png",
+      "figures/val_hyperparameter_ablation.png",
+      "figures/top_features_by_class.png"
+    ],
+    "predictions": [
+      "predictions/logreg_unweighted_val_predictions.csv",
+      "predictions/logreg_unweighted_test_predictions.csv",
+      "predictions/logreg_balanced_val_predictions.csv",
+      "predictions/logreg_balanced_test_predictions.csv"
+    ],
+    "models": [
+      "C:\\work\\Project\\bug-severity-xai\\models\\logreg\\logreg_unweighted.joblib",
+      "C:\\work\\Project\\bug-severity-xai\\models\\logreg\\logreg_balanced.joblib"
+    ]
+  }
+}
