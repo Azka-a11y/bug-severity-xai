@@ -2,3 +2,4 @@ datasets
 pandas
 matplotlib>=3.9
 scikit-learn>=1.5
+torch>=2.5

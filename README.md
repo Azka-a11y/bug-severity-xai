@@ -50,7 +50,7 @@ Detailed empirical schema and distribution metrics derived from the raw data are
 - [x] Detailed offline EDA, quality/leakage checks, tables, and Matplotlib plots (`src/explore_data.py`)
 - [x] Audit lock and grouped leakage-free 70/15/15 train/val/test split (`src/split_data.py`)
 - [x] Logistic Regression baseline (TF-IDF unigrams/bigrams, weighted vs. unweighted ablation, `src/train_logreg.py`)
-- [ ] Text CNN baseline
+- [x] Text CNN baseline (Hybrid Word + Character 1D CNN, unweighted vs. balanced vs. logit-adjusted ablation, `src/train_textcnn.py`)
 - [ ] DistilBERT fine-tuning for 6-class classification (`distilbert-base-uncased`)
 - [ ] Held-out evaluation (macro-F1, per-class recall, 6x6 confusion matrix, bootstrap CIs)
 - [ ] SHAP attribution and token-masking faithfulness study
@@ -70,12 +70,14 @@ bug-severity-xai/
 │   ├── prepare_data.py          # Data download, inspection, and summary generator
 │   ├── explore_data.py          # Detailed offline EDA and Matplotlib plots
 │   ├── split_data.py            # Audit-locked grouped leakage-free 70/15/15 split
-│   └── train_logreg.py          # TF-IDF + Logistic Regression baseline (unweighted vs. balanced)
+│   ├── train_logreg.py          # TF-IDF + Logistic Regression baseline (unweighted vs. balanced)
+│   └── train_textcnn.py         # Hybrid Word + Char 1D Text CNN baseline (W3)
 ├── reports/
 │   ├── eda/                     # Generated EDA report, tables, and figures
 │   ├── splits/                  # Split audit report, tables, metadata, and figures
 │   └── baselines/
-│       └── logreg/              # W2 LogReg report, tables, figures, metadata, and predictions
+│       ├── logreg/              # W2 LogReg report, tables, figures, metadata, and predictions
+│       └── textcnn/             # W3 Text CNN report, tables, figures, metadata, and predictions
 ├── .gitignore
 ├── README.md
 └── requirements.txt
@@ -193,10 +195,26 @@ Outputs:
 - Saved `val` and `test` prediction/probability CSVs in `reports/baselines/logreg/predictions/` (for W6–W7 paired bootstrap CIs)
 - Serialized `.joblib` pipelines in `models/logreg/` (git-ignored)
 
+### 8. Run Hybrid Word + Character 1D Text CNN Baseline (W3)
+
+After generating the locked splits (and optionally W2 LogReg metrics for side-by-side comparison), train and evaluate the multi-scale 1D Text CNN across unweighted, exact balanced-weighted, and train-prior logit-adjusted ablation arms:
+
+```powershell
+python src/train_textcnn.py
+```
+
+This command verifies `data/splits/{train,val,test}.csv` against `reports/splits/split_metadata.json`, builds code-aware word/sub-identifier and case-sensitive character vocabularies strictly on `train.csv`, runs validation candidate search and epoch checkpointing strictly on `val.csv` by Macro-F1 (auto-using CUDA if available), and evaluates the selected models on `val.csv` and held-out `test.csv`. Pass `--quick` for a 3-configuration smoke run.
+
+Outputs:
+- `reports/baselines/textcnn/textcnn_report.md` and `reports/baselines/textcnn/textcnn_metadata.json`
+- Evaluation, per-class, confusion-matrix, training-history, project-level, and gradient-salience tables in `reports/baselines/textcnn/tables/`
+- Matplotlib evaluation and learning-curve figures in `reports/baselines/textcnn/figures/`
+- Saved `val` and `test` prediction/probability CSVs in `reports/baselines/textcnn/predictions/` (matching the W2 schema for W6–W7 paired bootstrap CIs)
+- Serialized PyTorch `.pt` checkpoints in `models/textcnn/` (git-ignored)
+
 ---
 
 ## Planned Next Steps
 
-1. **Text CNN Baseline (W3):** Train a compact 1D convolutional baseline on the identical grouped partitions.
-2. **DistilBERT Fine-Tuning (W4–W5):** Fine-tune `distilbert-base-uncased` for six-class classification with train-only class weights and weighted vs. unweighted comparison.
-3. **Held-Out Evaluation & SHAP Faithfulness (W6–W7):** Compare all models on `data/splits/test.csv` using macro-F1, per-class recall, and paired bootstrap intervals, followed by top-$k$ vs. random token-masking SHAP faithfulness checks.
+1. **DistilBERT Fine-Tuning (W4–W5):** Fine-tune `distilbert-base-uncased` for six-class classification on the identical locked partitions with unweighted, balanced, and logit-adjusted comparison.
+2. **Held-Out Evaluation & SHAP Faithfulness (W6–W7):** Compare all models (Majority, LogReg, Text CNN, DistilBERT) on `data/splits/test.csv` using macro-F1, per-class recall, and paired bootstrap intervals, followed by top-$k$ vs. random token-masking SHAP faithfulness checks.
