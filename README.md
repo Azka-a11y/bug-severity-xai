@@ -70,8 +70,8 @@ bug-severity-xai/
 │   ├── prepare_data.py          # Data download, inspection, and summary generator
 │   ├── explore_data.py          # Detailed offline EDA and Matplotlib plots
 │   ├── split_data.py            # Audit-locked grouped leakage-free 70/15/15 split
-│   ├── train_logreg.py          # TF-IDF + Logistic Regression baseline (unweighted vs. balanced)
-│   └── train_textcnn.py         # Hybrid Word + Char 1D Text CNN baseline (W3)
+│   ├── train_logreg.py          # TF-IDF + Balanced Logistic Regression baseline (W2)
+│   └── train_textcnn.py         # Logit-Adjusted Hybrid Word + Char 1D Text CNN baseline (W3)
 ├── reports/
 │   ├── eda/                     # Generated EDA report, tables, and figures
 │   ├── splits/                  # Split audit report, tables, metadata, and figures
@@ -178,39 +178,25 @@ Outputs:
 - `data/splits/train.csv`, `data/splits/val.csv`, `data/splits/test.csv`, and `data/splits/split_assignments.csv`
 - `reports/splits/split_report.md`, `reports/splits/split_metadata.json`, audit CSV tables in `reports/splits/tables/`, and stratification/weight figures in `reports/splits/figures/`
 
-### 7. Run TF-IDF + Logistic Regression Baseline (W2)
+### 7. Run TF-IDF + Balanced Logistic Regression Baseline (W2)
 
-After generating the locked splits, train and evaluate the unweighted vs. balanced-weighted TF-IDF (unigram/bigram) Logistic Regression baseline:
+After generating the locked splits, train and evaluate the best classical baseline (TF-IDF unigrams/bigrams + balanced Logistic Regression, `C=10.0`, `min_df=2`):
 
 ```powershell
 python src/train_logreg.py
 ```
 
-This command verifies `data/splits/{train,val,test}.csv` against `reports/splits/split_metadata.json` (zero cross-split text leakage and exact train-only balanced weight match), fits TF-IDF strictly on `train.csv`, tunes `C` and `min_df` strictly on `val.csv` by Macro-F1 independently for both ablation arms, and evaluates the selected models on `val.csv` and held-out `test.csv`.
+This script loads `data/splits/{train,val,test}.csv`, fits the TF-IDF + Logistic Regression pipeline strictly on `train.csv`, prints validation and test metrics, saves the serialized pipeline to `models/logreg/logreg_balanced.joblib`, and writes per-row predictions/probabilities to `reports/baselines/logreg/predictions/` for downstream evaluation and bootstrap tests.
 
-Outputs:
-- `reports/baselines/logreg/logreg_report.md` and `reports/baselines/logreg/logreg_metadata.json`
-- Evaluation, per-class, confusion-matrix, project-level, and top-feature tables in `reports/baselines/logreg/tables/`
-- Matplotlib evaluation figures in `reports/baselines/logreg/figures/`
-- Saved `val` and `test` prediction/probability CSVs in `reports/baselines/logreg/predictions/` (for W6–W7 paired bootstrap CIs)
-- Serialized `.joblib` pipelines in `models/logreg/` (git-ignored)
+### 8. Run Logit-Adjusted Hybrid 1D Text CNN Baseline (W3)
 
-### 8. Run Hybrid Word + Character 1D Text CNN Baseline (W3)
-
-After generating the locked splits (and optionally W2 LogReg metrics for side-by-side comparison), train and evaluate the multi-scale 1D Text CNN across unweighted, exact balanced-weighted, and train-prior logit-adjusted ablation arms:
+After generating the locked splits, train and evaluate the best neural baseline (Hybrid Word + Character 1D Text CNN with `max+avg` word pooling and train-prior logit adjustment, `tau=0.50`):
 
 ```powershell
 python src/train_textcnn.py
 ```
 
-This command verifies `data/splits/{train,val,test}.csv` against `reports/splits/split_metadata.json`, builds code-aware word/sub-identifier and case-sensitive character vocabularies strictly on `train.csv`, runs validation candidate search and epoch checkpointing strictly on `val.csv` by Macro-F1 (auto-using CUDA if available), and evaluates the selected models on `val.csv` and held-out `test.csv`. Pass `--quick` for a 3-configuration smoke run.
-
-Outputs:
-- `reports/baselines/textcnn/textcnn_report.md` and `reports/baselines/textcnn/textcnn_metadata.json`
-- Evaluation, per-class, confusion-matrix, training-history, project-level, and gradient-salience tables in `reports/baselines/textcnn/tables/`
-- Matplotlib evaluation and learning-curve figures in `reports/baselines/textcnn/figures/`
-- Saved `val` and `test` prediction/probability CSVs in `reports/baselines/textcnn/predictions/` (matching the W2 schema for W6–W7 paired bootstrap CIs)
-- Serialized PyTorch `.pt` checkpoints in `models/textcnn/` (git-ignored)
+This script builds code-aware word and case-sensitive character vocabularies strictly on `train.csv`, trains for 16 epochs (auto-using CUDA if available), keeps the best epoch by validation Macro-F1, prints validation and test metrics, saves the checkpoint to `models/textcnn/textcnn_logit_adjusted.pt`, saves the epoch curve to `reports/baselines/textcnn/tables/training_history_best.csv`, and writes per-row predictions/probabilities to `reports/baselines/textcnn/predictions/`.
 
 ---
 
