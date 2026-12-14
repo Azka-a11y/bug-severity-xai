@@ -51,7 +51,7 @@ Detailed empirical schema and distribution metrics derived from the raw data are
 - [x] Audit lock and grouped leakage-free 70/15/15 train/val/test split (`src/split_data.py`)
 - [x] Logistic Regression baseline (TF-IDF unigrams/bigrams, weighted vs. unweighted ablation, `src/train_logreg.py`)
 - [x] Text CNN baseline (Hybrid Word + Character 1D CNN, unweighted vs. balanced vs. logit-adjusted ablation, `src/train_textcnn.py`)
-- [ ] DistilBERT fine-tuning for 6-class classification (`distilbert-base-uncased`)
+- [x] DistilBERT fine-tuning for 6-class classification (`distilbert-base-uncased`, unweighted vs. balanced vs. logit-adjusted ablation, `src/train_distilbert.py`)
 - [ ] Held-out evaluation (macro-F1, per-class recall, 6x6 confusion matrix, bootstrap CIs)
 - [ ] SHAP attribution and token-masking faithfulness study
 
@@ -71,13 +71,15 @@ bug-severity-xai/
 │   ├── explore_data.py          # Detailed offline EDA and Matplotlib plots
 │   ├── split_data.py            # Audit-locked grouped leakage-free 70/15/15 split
 │   ├── train_logreg.py          # TF-IDF + Balanced Logistic Regression baseline (W2)
-│   └── train_textcnn.py         # Logit-Adjusted Hybrid Word + Char 1D Text CNN baseline (W3)
+│   ├── train_textcnn.py         # Logit-Adjusted Hybrid Word + Char 1D Text CNN baseline (W3)
+│   └── train_distilbert.py      # Logit-Adjusted DistilBERT fine-tuning (W4–W5)
 ├── reports/
 │   ├── eda/                     # Generated EDA report, tables, and figures
 │   ├── splits/                  # Split audit report, tables, metadata, and figures
-│   └── baselines/
-│       ├── logreg/              # W2 LogReg report, tables, figures, metadata, and predictions
-│       └── textcnn/             # W3 Text CNN report, tables, figures, metadata, and predictions
+│   ├── baselines/
+│   │   ├── logreg/              # W2 LogReg report, tables, figures, metadata, and predictions
+│   │   └── textcnn/             # W3 Text CNN report, tables, figures, metadata, and predictions
+│   └── distilbert/              # W4–W5 DistilBERT report, tables, figures, metadata, and predictions
 ├── .gitignore
 ├── README.md
 └── requirements.txt
@@ -198,9 +200,18 @@ python src/train_textcnn.py
 
 This script builds code-aware word and case-sensitive character vocabularies strictly on `train.csv`, trains for 16 epochs (auto-using CUDA if available), keeps the best epoch by validation Macro-F1, prints validation and test metrics, saves the checkpoint to `models/textcnn/textcnn_logit_adjusted.pt`, saves the epoch curve to `reports/baselines/textcnn/tables/training_history_best.csv`, and writes per-row predictions/probabilities to `reports/baselines/textcnn/predictions/`.
 
+### 9. Run Logit-Adjusted DistilBERT Fine-Tuning (W4–W5)
+
+After generating the locked splits, fine-tune and evaluate the best transformer model (`distilbert-base-uncased` with train-prior logit adjustment, `tau=0.50`, `max_len=64`):
+
+```powershell
+python src/train_distilbert.py
+```
+
+This script loads `data/splits/{train,val,test}.csv`, computes train-set class priors strictly on `train.csv`, fine-tunes `distilbert-base-uncased` for 4 epochs (AdamW `lr=3e-5`, fp16 autocast on CUDA), keeps the best epoch by validation Macro-F1, prints validation and test metrics, saves the model and tokenizer to `models/distilbert/distilbert_logit_adjusted/`, saves the epoch curve to `reports/distilbert/tables/training_history_best.csv`, and writes per-row predictions/probabilities to `reports/distilbert/predictions/`.
+
 ---
 
 ## Planned Next Steps
 
-1. **DistilBERT Fine-Tuning (W4–W5):** Fine-tune `distilbert-base-uncased` for six-class classification on the identical locked partitions with unweighted, balanced, and logit-adjusted comparison.
-2. **Held-Out Evaluation & SHAP Faithfulness (W6–W7):** Compare all models (Majority, LogReg, Text CNN, DistilBERT) on `data/splits/test.csv` using macro-F1, per-class recall, and paired bootstrap intervals, followed by top-$k$ vs. random token-masking SHAP faithfulness checks.
+1. **Held-Out Evaluation & SHAP Faithfulness (W6–W7):** Compare all models (Majority, LogReg, Text CNN, DistilBERT) on `data/splits/test.csv` using macro-F1, per-class recall, and paired bootstrap 95% confidence intervals, followed by top-$k$ vs. random token-masking SHAP faithfulness checks on the winning DistilBERT model.

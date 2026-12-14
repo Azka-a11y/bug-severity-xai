@@ -1,0 +1,7 @@
+true\pred,blocker,critical,major,normal,minor,trivial
+blocker,40,5,7,70,0,0
+critical,5,600,34,254,0,0
+major,1,42,91,544,8,2
+normal,10,204,233,10195,90,92
+minor,0,0,8,416,35,13
+trivial,0,1,0,251,20,42
